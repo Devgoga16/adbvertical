@@ -1,0 +1,174 @@
+---
+import Icon from './Icon.astro';
+import { services, waLink } from '../data/site';
+---
+
+<section class="section services" id="servicios">
+  <div class="container services__grid">
+    <div class="services__intro reveal">
+      <p class="eyebrow">Servicios</p>
+      <h2 class="title">
+        Soluciones integrales
+        <span class="accent">para tu ascensor</span>
+      </h2>
+      <p class="lead">
+        Desde el mantenimiento de tu equipo hasta la fabricación y el suministro de
+        componentes: un solo aliado para todo lo que tu ascensor necesita.
+      </p>
+      <a class="btn btn--primary" href={waLink('Hola ADB VERTICAL, quisiera información sobre sus servicios.')} target="_blank" rel="noopener">
+        <Icon name="whatsapp" size={18} /> Consultar <span class="btn__hl">ahora</span>
+      </a>
+    </div>
+
+    <div class="services__cards">
+      {services.map((s, i) => (
+        <article class="service card reveal" id={s.id} style={`transition-delay:${i * 80}ms`}>
+          <span class="service__icon"><Icon name={s.icon} size={28} /></span>
+          <h3 class="service__title">{s.title}</h3>
+          <p class="service__text">{s.text}</p>
+          <ul class="service__points">
+            {s.points.map((p) => (
+              <li><Icon name="check" size={16} /> {p}</li>
+            ))}
+          </ul>
+          <a class="service__link" href={waLink(s.message)} target="_blank" rel="noopener">
+            Cotizar este servicio <Icon name="arrow" size={16} />
+          </a>
+        </article>
+      ))}
+
+      <article class="service service--cta reveal" style="transition-delay:240ms">
+        <span class="service__icon"><Icon name="chat" size={28} /></span>
+        <h3 class="service__title">¿Tienes una consulta específica?</h3>
+        <p class="service__text">Cuéntanos qué necesita tu ascensor y te orientamos.</p>
+        <a class="btn btn--wa" href={waLink()} target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={18} /> Escríbenos
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services__grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+  .services__intro {
+    order: 2;
+  }
+  .services__intro .lead {
+    margin: 1.25rem 0 2rem;
+  }
+  .services__cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .service {
+    display: flex;
+    flex-direction: column;
+    padding: 1.9rem 1.7rem;
+    scroll-margin-top: calc(var(--header-h) + 24px);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.7s ease;
+  }
+  .service:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+  }
+  .service__icon {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: var(--sky-100);
+    color: var(--blue-600);
+    margin-bottom: 1.3rem;
+  }
+  .service__title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+  .service__text {
+    font-size: 0.93rem;
+    color: var(--muted);
+  }
+  .service__points {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 1.4rem;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--navy-800);
+  }
+  .service__points li {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .service__points :global(svg) {
+    color: var(--blue-500);
+    flex: none;
+  }
+  .service__link {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-head);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--blue-600);
+  }
+  .service__link:hover {
+    color: var(--navy-800);
+  }
+  .service__link :global(svg) {
+    transition: transform 0.2s ease;
+  }
+  .service__link:hover :global(svg) {
+    transform: translateX(4px);
+  }
+
+  .service--cta {
+    border-radius: var(--radius);
+    background: linear-gradient(155deg, var(--navy-800), var(--navy-900));
+    color: #fff;
+    box-shadow: var(--shadow-lg);
+  }
+  .service--cta .service__icon {
+    background: rgba(61, 155, 255, 0.15);
+    color: var(--blue-400);
+  }
+  .service--cta .service__title {
+    color: #fff;
+  }
+  .service--cta .service__text {
+    color: #c4cde0;
+    margin-bottom: 1.5rem;
+  }
+  .service--cta .btn {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+
+  @media (max-width: 960px) {
+    .services__grid {
+      grid-template-columns: 1fr;
+    }
+    .services__intro {
+      order: 0;
+    }
+  }
+  @media (max-width: 620px) {
+    .services__cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

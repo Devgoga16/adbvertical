@@ -1,0 +1,71 @@
+---
+/**
+ * Logotipo ADB Soluciones Vertical redibujado en SVG a partir de la
+ * identidad publicada en Instagram. Reemplazar por el archivo oficial
+ * (SVG/PNG) cuando esté disponible.
+ */
+interface Props {
+  variant?: 'dark' | 'light'; // dark = para fondos claros, light = para fondos oscuros
+  showText?: boolean;
+  class?: string;
+}
+const { variant = 'dark', showText = true, class: className } = Astro.props;
+---
+
+<span class:list={['logo', `logo--${variant}`, className]}>
+  <svg class="logo__mark" viewBox="0 0 194 106" role="img" aria-label="ADB Soluciones Vertical">
+    <!-- Barras verticales -->
+    <polygon class="g" points="60,31 69,28.5 69,104 60,104" />
+    <polygon class="b" points="72,11 86,2 86,104 72,104" />
+    <polygon class="n" points="89,19 97,24 97,104 89,104" />
+    <polygon class="g" points="100,45 106,49 106,104 100,104" />
+    <!-- A -->
+    <path class="n" d="M0 104 L35.5 50 L46 50 L81 104 L66.5 104 L40.7 64.5 L14.5 104 Z" />
+    <path class="n" d="M27 92 L54.5 92 L59 99 L22.5 99 Z" />
+    <!-- D -->
+    <path class="n" fill-rule="evenodd" d="M110 55 H128 A24.5 24.5 0 0 1 128 104 H110 Z M121 66 H127.5 A13.5 13.5 0 0 1 127.5 93 H121 Z" />
+    <!-- B -->
+    <path class="n" fill-rule="evenodd" d="M157 55 H177 A11 11 0 0 1 177 77 H179 A13.5 13.5 0 0 1 179 104 H157 Z M168 64.5 H176 A3.5 3.5 0 0 1 176 71.5 H168 Z M168 84 H178.5 A5.5 5.5 0 0 1 178.5 95 H168 Z" />
+  </svg>
+  {showText && (
+    <span class="logo__text">
+      Soluciones <strong>Vertical</strong>
+    </span>
+  )}
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3em;
+    line-height: 1;
+  }
+  .logo__mark {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .logo__text {
+    font-family: var(--font-body);
+    font-size: 0.5em;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    font-weight: 600;
+    margin-right: -0.32em;
+  }
+  .logo--dark .n { fill: var(--navy-800); }
+  .logo--dark .b { fill: var(--blue-600); }
+  .logo--dark .g { fill: var(--steel-500); }
+  .logo--dark .logo__text { color: var(--navy-800); }
+  .logo--dark .logo__text strong { color: var(--blue-600); }
+
+  .logo--light .n { fill: #fff; }
+  .logo--light .b { fill: var(--blue-400); }
+  .logo--light .g { fill: #9aa3b0; }
+  .logo--light .logo__text { color: #fff; }
+  .logo--light .logo__text strong { color: var(--blue-400); }
+  .logo__text strong { font-weight: 700; }
+</style>

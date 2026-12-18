@@ -1,0 +1,104 @@
+---
+import Icon from './Icon.astro';
+import { reasons, waLink } from '../data/site';
+---
+
+<section class="section why" id="por-que-elegirnos">
+  <div class="container why__grid">
+    <div class="why__intro reveal">
+      <p class="eyebrow">¿Por qué elegirnos?</p>
+      <h2 class="title">
+        Seguridad, eficiencia
+        <span class="accent">y confianza</span>
+      </h2>
+      <p class="lead">
+        Trabajamos para ofrecerte seguridad, eficiencia y confianza en cada servicio.
+        Así llevamos tus proyectos más alto.
+      </p>
+      <a class="btn btn--primary" href={waLink('Hola ADB VERTICAL, quisiera solicitar una cotización.')} target="_blank" rel="noopener">
+        <Icon name="whatsapp" size={18} /> Solicitar <span class="btn__hl">cotización</span>
+      </a>
+    </div>
+
+    <ul class="why__cards">
+      {reasons.map((r, i) => (
+        <li class="reason card reveal" style={`transition-delay:${i * 70}ms`}>
+          <span class="reason__icon"><Icon name={r.icon} size={26} /></span>
+          <h3 class="reason__title">{r.title}</h3>
+          <p class="reason__text">{r.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .why {
+    background: var(--white);
+  }
+  .why__grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.4fr;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+  .why__intro .lead {
+    margin: 1.25rem 0 2rem;
+  }
+  .why__cards {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+  .reason {
+    padding: 1.6rem 1.4rem;
+    background: var(--bg);
+    box-shadow: none;
+    border: 1px solid var(--steel-100);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, opacity 0.7s ease;
+  }
+  .reason:hover {
+    background: var(--white);
+    box-shadow: var(--shadow);
+    transform: translateY(-4px);
+  }
+  .reason__icon {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    background: var(--navy-800);
+    color: var(--blue-400);
+    margin-bottom: 1.1rem;
+  }
+  .reason__title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    margin-bottom: 0.45rem;
+  }
+  .reason__text {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  @media (max-width: 1060px) {
+    .why__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 720px) {
+    .why__cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 440px) {
+    .why__cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

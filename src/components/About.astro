@@ -1,0 +1,167 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import ascensor from '../assets/ascensor-panoramico.jpg';
+import { site, services } from '../data/site';
+---
+
+<section class="section about" id="nosotros">
+  <div class="container about__grid">
+    <div class="about__visual reveal" aria-hidden="true">
+      <span class="bar bar--1"></span>
+      <span class="bar bar--2"></span>
+      <span class="bar bar--3"></span>
+      <span class="dot"></span>
+      <div class="about__photo">
+        <Image src={ascensor} alt="" widths={[360, 520]} sizes="(max-width: 960px) 85vw, 480px" />
+      </div>
+      <div class="about__logo card">
+        <Logo />
+      </div>
+    </div>
+
+    <div class="about__copy reveal">
+      <p class="eyebrow">Nosotros</p>
+      <h2 class="title">
+        Tu aliado en
+        <span class="accent">soluciones de elevación</span>
+      </h2>
+      <p class="lead">
+        En <strong>{site.name}</strong> tenemos la experiencia y el compromiso para brindarte
+        soluciones integrales en el sector de ascensores. Atendemos a nuestros clientes en{' '}
+        {site.city.split(',')[0]} con un enfoque claro: seguridad, eficiencia y confianza en cada servicio.
+      </p>
+
+      <ul class="about__list">
+        {services.map((s) => (
+          <li>
+            <span class="about__check"><Icon name="check" size={16} /></span>
+            {s.title}
+          </li>
+        ))}
+      </ul>
+
+      <a class="btn btn--ghost" href="#contacto">
+        Contáctanos <Icon name="arrow" size={18} />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: clamp(2.5rem, 7vw, 6rem);
+    align-items: center;
+  }
+  .about__visual {
+    position: relative;
+    width: min(100%, 500px);
+    aspect-ratio: 1 / 1.05;
+    margin-inline: auto;
+  }
+  .about__photo {
+    position: absolute;
+    inset: 6% 10% 14% 8%;
+    border-radius: 200px 200px var(--radius) var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    z-index: 2;
+  }
+  .about__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .bar {
+    position: absolute;
+    border-radius: 999px;
+    z-index: 1;
+  }
+  .bar--1 {
+    right: 0;
+    top: 0;
+    width: 14%;
+    height: 58%;
+    background: var(--navy-800);
+  }
+  .bar--2 {
+    left: 0;
+    bottom: 0;
+    width: 12%;
+    height: 48%;
+    background: var(--blue-500);
+  }
+  .bar--3 {
+    right: 16%;
+    bottom: 0;
+    width: 8%;
+    height: 26%;
+    background: var(--steel-300);
+  }
+  .dot {
+    position: absolute;
+    right: 3%;
+    top: 64%;
+    width: 9%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--navy-800);
+    z-index: 1;
+  }
+  .about__logo {
+    position: absolute;
+    left: -2%;
+    bottom: 3%;
+    z-index: 3;
+    padding: 1rem 1.3rem;
+    width: 190px;
+    font-size: 13px;
+    border-radius: var(--radius-sm);
+  }
+  .about__copy .lead {
+    margin: 1.25rem 0 1.5rem;
+    max-width: 36rem;
+  }
+  .about__copy .lead strong {
+    color: var(--navy-800);
+  }
+  .about__list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .about__list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+    color: var(--navy-800);
+  }
+  .about__check {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--sky-100);
+    color: var(--blue-600);
+  }
+
+  @media (max-width: 960px) {
+    .about__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 480px) {
+    .about__logo {
+      width: 150px;
+      font-size: 10px;
+    }
+  }
+</style>

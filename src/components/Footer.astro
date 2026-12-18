@@ -1,0 +1,126 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { site, services, waLink } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <Logo variant="light" class="footer__logo" />
+      <p>{site.closing}</p>
+    </div>
+
+    <div>
+      <h3>Servicios</h3>
+      <ul>
+        {services.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}
+      </ul>
+    </div>
+
+    <div>
+      <h3>Enlaces</h3>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#por-que-elegirnos">¿Por qué elegirnos?</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Contacto</h3>
+      <ul class="footer__contact">
+        <li><a href={waLink()} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> {site.whatsapp.display}</a></li>
+        <li><a href={site.instagram.url} target="_blank" rel="noopener"><Icon name="instagram" size={18} /> {site.instagram.handle}</a></li>
+        <li><span><Icon name="pin" size={18} /> {site.city}</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer__bottom">
+    <p>© {year} {site.name}. Todos los derechos reservados.</p>
+    <a href="#inicio" class="footer__top" aria-label="Volver arriba"><Icon name="arrowUp" size={18} /></a>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--navy-800);
+    color: #aeb9d1;
+    border-radius: clamp(32px, 6vw, 80px) clamp(32px, 6vw, 80px) 0 0;
+    padding: clamp(3.5rem, 7vw, 5rem) 0 1.5rem;
+    margin-top: clamp(2rem, 5vw, 4rem);
+    font-size: 0.92rem;
+  }
+  .footer__grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1.3fr 1fr 1.1fr;
+    gap: 2.5rem;
+  }
+  .footer__brand :global(.logo) {
+    width: 140px;
+    font-size: 18px;
+    margin-bottom: 1.2rem;
+  }
+  .footer h3 {
+    color: #fff;
+    font-size: 1.05rem;
+    margin-bottom: 1.1rem;
+  }
+  .footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .footer a {
+    transition: color 0.2s ease;
+  }
+  .footer a:hover {
+    color: var(--blue-400);
+  }
+  .footer__contact a,
+  .footer__contact span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .footer__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.84rem;
+  }
+  .footer__top {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+  }
+
+  @media (max-width: 900px) {
+    .footer__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .footer__grid {
+      grid-template-columns: 1fr;
+    }
+    .footer {
+      padding-bottom: 6rem;
+    }
+  }
+</style>

@@ -1,0 +1,307 @@
+---
+import Icon from './Icon.astro';
+import { site, services, waLink } from '../data/site';
+---
+
+<section class="section contact" id="contacto">
+  <div class="container">
+    <div class="cta reveal">
+      <div>
+        <h2>¿Necesitas una cotización?</h2>
+        <p>Escríbenos por WhatsApp y cuéntanos qué necesita tu ascensor.</p>
+      </div>
+      <a class="btn btn--wa btn--lg" href={waLink('Hola ADB VERTICAL, quisiera solicitar una cotización.')} target="_blank" rel="noopener">
+        <Icon name="whatsapp" size={22} /> {site.whatsapp.display}
+      </a>
+    </div>
+
+    <div class="contact__grid">
+      <div class="contact__info reveal">
+        <p class="eyebrow">Contacto</p>
+        <h2 class="title">
+          Conversemos sobre
+          <span class="accent">tu proyecto</span>
+        </h2>
+        <p class="lead">¡Contáctanos y conoce nuestros servicios! Te respondemos por nuestros canales oficiales.</p>
+
+        <ul class="channels">
+          <li>
+            <a class="channel card" href={waLink()} target="_blank" rel="noopener">
+              <span class="channel__icon channel__icon--wa"><Icon name="whatsapp" size={24} /></span>
+              <span>
+                <small>WhatsApp</small>
+                <strong>{site.whatsapp.display}</strong>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="channel card" href={site.instagram.url} target="_blank" rel="noopener">
+              <span class="channel__icon"><Icon name="instagram" size={24} /></span>
+              <span>
+                <small>Instagram</small>
+                <strong>{site.instagram.handle}</strong>
+              </span>
+            </a>
+          </li>
+          <li>
+            <div class="channel card">
+              <span class="channel__icon"><Icon name="pin" size={24} /></span>
+              <span>
+                <small>Ubicación</small>
+                <strong>{site.city}</strong>
+              </span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <form class="form card reveal" id="quote-form" novalidate>
+        <h3 class="form__title">Solicita tu cotización</h3>
+        <p class="form__hint">Completa los datos y te llevaremos a WhatsApp con tu mensaje listo para enviar.</p>
+
+        <div class="field">
+          <label for="f-name">Nombre</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Tu nombre" required />
+        </div>
+
+        <div class="field">
+          <label for="f-service">Servicio de interés</label>
+          <select id="f-service" name="service" required>
+            <option value="" disabled selected>Selecciona un servicio</option>
+            {services.map((s) => <option value={s.title}>{s.title}</option>)}
+            <option value="Otra consulta">Otra consulta</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-place">Distrito o ubicación <span>(opcional)</span></label>
+          <input id="f-place" name="place" type="text" placeholder="Ej. San Isidro, Lima" />
+        </div>
+
+        <div class="field">
+          <label for="f-msg">Mensaje <span>(opcional)</span></label>
+          <textarea id="f-msg" name="message" rows="4" placeholder="Cuéntanos brevemente lo que necesitas"></textarea>
+        </div>
+
+        <p class="form__error" id="form-error" role="alert" hidden>Por favor, completa tu nombre y el servicio de interés.</p>
+
+        <button class="btn btn--wa form__submit" type="submit">
+          <Icon name="whatsapp" size={20} /> Enviar por WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ number: site.whatsapp.number }}>
+  const form = document.getElementById('quote-form');
+  const error = document.getElementById('form-error');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name') || '').trim();
+    const service = String(data.get('service') || '').trim();
+    const place = String(data.get('place') || '').trim();
+    const message = String(data.get('message') || '').trim();
+
+    if (!name || !service) {
+      error.hidden = false;
+      (!name ? form.elements.namedItem('name') : form.elements.namedItem('service')).focus();
+      return;
+    }
+    error.hidden = true;
+
+    const lines = [
+      'Hola ADB VERTICAL, quisiera solicitar una cotización.',
+      '',
+      `*Nombre:* ${name}`,
+      `*Servicio:* ${service}`,
+    ];
+    if (place) lines.push(`*Ubicación:* ${place}`);
+    if (message) lines.push(`*Mensaje:* ${message}`);
+
+    window.open(`https://wa.me/${number}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+  });
+</script>
+
+<style>
+  .contact {
+    padding-top: clamp(3rem, 6vw, 5rem);
+  }
+  .cta {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    padding: clamp(2rem, 4vw, 3rem) clamp(1.75rem, 5vw, 3.5rem);
+    margin-bottom: clamp(4rem, 8vw, 6rem);
+    border-radius: var(--radius);
+    background: linear-gradient(120deg, var(--blue-600), var(--navy-800) 70%);
+    color: #dbe6fa;
+    box-shadow: var(--shadow-lg);
+  }
+  .cta::before,
+  .cta::after {
+    content: '';
+    position: absolute;
+    border-radius: 999px;
+    background: #fff;
+    opacity: 0.07;
+  }
+  .cta::before {
+    width: 70px;
+    height: 240px;
+    left: 42%;
+    top: -60px;
+  }
+  .cta::after {
+    width: 40px;
+    height: 160px;
+    left: 50%;
+    bottom: -70px;
+  }
+  .cta h2 {
+    color: #fff;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    font-weight: 800;
+    margin-bottom: 0.35rem;
+  }
+  .cta .btn {
+    position: relative;
+    z-index: 1;
+  }
+  .btn--lg {
+    min-height: 58px;
+    padding-inline: 1.8rem;
+    font-size: 1.05rem;
+  }
+
+  .contact__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .contact__info .lead {
+    margin: 1.25rem 0 2rem;
+  }
+  .channels {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .channel {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.3rem;
+    border-radius: var(--radius-sm);
+    transition: transform 0.2s ease;
+  }
+  a.channel:hover {
+    transform: translateX(6px);
+  }
+  .channel small {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+  .channel strong {
+    font-family: var(--font-head);
+    font-size: 1.05rem;
+    color: var(--navy-800);
+  }
+  .channel__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    background: var(--navy-800);
+    color: #fff;
+  }
+  .channel__icon--wa {
+    background: var(--wa);
+    color: #fff;
+  }
+
+  .form {
+    padding: clamp(1.75rem, 4vw, 2.5rem);
+  }
+  .form__title {
+    font-size: 1.4rem;
+    font-weight: 800;
+  }
+  .form__hint {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin: 0.4rem 0 1.5rem;
+  }
+  .field {
+    display: grid;
+    gap: 0.4rem;
+    margin-bottom: 1.1rem;
+  }
+  .field label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--navy-800);
+  }
+  .field label span {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    padding: 0.8rem 1rem;
+    border: 1.5px solid #dde2ea;
+    border-radius: 12px;
+    background: var(--bg);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .field textarea {
+    resize: vertical;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--blue-500);
+    background: #fff;
+  }
+  .form__error {
+    font-size: 0.88rem;
+    color: #c0362c;
+    margin-bottom: 1rem;
+  }
+  .form__submit {
+    width: 100%;
+    min-height: 54px;
+    font-size: 1rem;
+  }
+
+  @media (max-width: 900px) {
+    .contact__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 480px) {
+    .cta .btn {
+      width: 100%;
+    }
+  }
+</style>
